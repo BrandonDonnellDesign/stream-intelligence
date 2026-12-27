@@ -1,21 +1,35 @@
-const platforms = [
-  { name: "YouTube", color: "text-red-400", status: "Adapter planned" },
-  { name: "Twitch", color: "text-violet-400", status: "Adapter planned" },
-  { name: "Kick", color: "text-emerald-400", status: "Adapter planned" },
+"use client";
+import { useMemo, useState } from "react";
+import { Activity, ArrowDownUp, Bell, ChevronDown, Compass, Flame, Globe2, Radio, Search, Settings2, Sparkles, Users } from "lucide-react";
+
+const data = [
+ {id:"1",platform:"YouTube",creator:"MayaBuilds",handle:"@mayabuilds",title:"I built a tiny home in the forest — final reveal",category:"Just Chatting",viewers:18420,growth:34,avatar:"MB",started:"2h 14m"},
+ {id:"2",platform:"Twitch",creator:"PixelPilot",handle:"pixelpilot",title:"Ranked climb to the top • viewer games later",category:"Gaming",viewers:12780,growth:18,avatar:"PP",started:"48m"},
+ {id:"3",platform:"Kick",creator:"StreetLens",handle:"streetlens",title:"Tokyo after dark — walking the back streets",category:"IRL",viewers:9620,growth:62,avatar:"SL",started:"1h 06m"},
+ {id:"4",platform:"YouTube",creator:"TheDailyCircuit",handle:"@dailycircuit",title:"Breaking down the biggest tech stories this week",category:"Technology",viewers:8410,growth:11,avatar:"DC",started:"36m"},
+ {id:"5",platform:"Twitch",creator:"LunaPlays",handle:"lunaplays",title:"Cozy Sunday stream building our new world",category:"Gaming",viewers:6280,growth:27,avatar:"LP",started:"3h 02m"},
+ {id:"6",platform:"Kick",creator:"MatchPoint",handle:"matchpointlive",title:"Live match watchalong + post-game reactions",category:"Sports",viewers:5140,growth:9,avatar:"MP",started:"22m"},
+ {id:"7",platform:"YouTube",creator:"KitchenTheory",handle:"@kitchentheory",title:"The $5 vs $100 steak challenge",category:"Food",viewers:3920,growth:45,avatar:"KT",started:"57m"},
+ {id:"8",platform:"Twitch",creator:"SynthGarden",handle:"synthgarden",title:"Making music from sounds found outside",category:"Music",viewers:2180,growth:15,avatar:"SG",started:"1h 41m"}
 ];
-const modules = [
-  ["Global Discovery", "Search public live streams by platform, category, language, title, and audience."],
-  ["Live Monitoring", "Collect snapshots independently of the dashboard and preserve metric history."],
-  ["Creator Intelligence", "Compare channels and understand stream performance over time."],
-  ["AI Analyst", "Ask questions about trends, outliers, and creator performance using sourced data."],
-];
+const fmt = (n:number) => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1)+"K" : String(n);
 export default function Home() {
-  return <main className="shell">
-    <header className="topbar"><div className="brand"><span className="brand-mark">S</span><span>STREAM<span className="muted">INTELLIGENCE</span></span></div><span className="status"><i /> FOUNDATION PREVIEW</span></header>
-    <section className="hero"><p className="eyebrow">CROSS-PLATFORM STREAMING INTELLIGENCE</p><h1>See what’s live.<br/><span>Understand what’s growing.</span></h1><p className="intro">Discover live content, monitor audience movement, and surface emerging creators across YouTube, Twitch, and Kick.</p><div className="actions"><a className="primary" href="#platforms">Explore the platform</a><span className="subtle">Foundation scaffold · No live data connected</span></div></section>
-    <section id="platforms" className="platforms">{platforms.map(p => <article className="platform" key={p.name}><div className={`platform-name ${p.color}`}>{p.name}</div><div className="platform-status">{p.status}</div></article>)}</section>
-    <section className="section-head"><div><p className="eyebrow">CORE CAPABILITIES</p><h2>One intelligence layer.<br/>Three streaming ecosystems.</h2></div><span className="section-note">Built for global discovery</span></section>
-    <section className="modules">{modules.map(([title, description], i) => <article className="module" key={title}><span className="module-index">0{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}</section>
-    <footer>STREAM INTELLIGENCE <span>Independent platform · SaaS + self-hosted</span></footer>
-  </main>;
+ const [platform,setPlatform]=useState("All"),[category,setCategory]=useState("All categories"),[sort,setSort]=useState("viewers"),[search,setSearch]=useState(""),[saved,setSaved]=useState<string[]>([]);
+ const categories=["All categories",...Array.from(new Set(data.map(x=>x.category))).sort()];
+ const streams=useMemo(()=>data.filter(x=>(platform==="All"||x.platform===platform)&&(category==="All categories"||x.category===category)&&(x.creator+" "+x.handle+" "+x.title+" "+x.category).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>sort==="viewers"?b.viewers-a.viewers:b.growth-a.growth),[platform,category,sort,search]);
+ const total=data.reduce((n,x)=>n+x.viewers,0);
+ return <main className="app-shell">
+  <aside className="sidebar"><a className="brand" href="#"><span className="brand-icon"><Radio size={19}/></span>STREAM<span className="brand-light">INTELLIGENCE</span></a><div className="workspace-label">WORKSPACE <ChevronDown size={13}/></div><div className="workspace"><span className="workspace-avatar">S</span><span><b>Stream workspace</b><small>Global monitoring</small></span></div><p className="nav-label">MONITOR</p><nav className="nav-list"><a className="nav-item active"><Compass size={17}/>Discover</a><a className="nav-item"><Activity size={17}/>Live activity</a><a className="nav-item"><Users size={17}/>Creators</a><a className="nav-item"><Flame size={17}/>Trending</a><a className="nav-item"><Sparkles size={17}/>AI analyst</a></nav><p className="nav-label">WORKSPACE</p><a className="nav-item"><Globe2 size={17}/>Integrations</a><a className="nav-item"><Settings2 size={17}/>Settings</a><div className="sidebar-bottom"><div className="plan-card"><Sparkles size={15}/><b>Intelligence layer</b><p>Cross-platform insights, all in one place.</p></div><div className="profile"><div className="profile-avatar">BD</div><span><b>Workspace owner</b><small>Free preview</small></span></div></div></aside>
+  <section className="main-panel"><header className="top-header"><div className="breadcrumbs">Workspace <span>/</span> <b>Discover</b></div><div className="header-actions"><span className="environment">● PREVIEW ENVIRONMENT</span><button className="icon-button" aria-label="Notifications"><Bell size={17}/></button><div className="mini-avatar">BD</div></div></header>
+   <div className="content"><div className="page-heading"><div><div className="overline">● GLOBAL STREAM DISCOVERY</div><h1>Discover what’s live.</h1><p>Explore public live streams and spot momentum across platforms.</p></div><button className="date-button"><Globe2 size={15}/> Worldwide <ChevronDown size={14}/></button></div>
+    <div className="demo-notice"><b>ⓘ Interactive preview data</b> — sample streams and metrics are illustrative, not live platform results. Connect platform APIs to enable real discovery.</div>
+    <div className="stat-grid"><article className="stat-card"><small>STREAMS IN PREVIEW</small><strong>08</strong><span>Across 3 platforms</span></article><article className="stat-card"><small>COMBINED VIEWERS</small><strong>{fmt(total)}</strong><span>Illustrative audience total</span></article><article className="stat-card"><small>PLATFORMS</small><strong>03</strong><span>YouTube · Twitch · Kick</span></article><article className="stat-card"><small>FASTEST MOMENTUM</small><strong>+62%</strong><span>Sample stream growth</span></article></div>
+    <div className="section-title-row"><div><h2>Live discovery</h2><p>Find streams by creator, topic, platform, or audience.</p></div><span className="section-note">GLOBAL · ALL REGIONS</span></div>
+    <div className="discovery-toolbar"><label className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search streams, creators, or topics…"/>{search&&<button onClick={()=>setSearch("")}>×</button>}</label><div className="filter-controls"><select aria-label="Filter platform" value={platform} onChange={e=>setPlatform(e.target.value)}><option>All</option><option>YouTube</option><option>Twitch</option><option>Kick</option></select><select aria-label="Filter category" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select><button className="sort-button" onClick={()=>setSort(sort==="viewers"?"growth":"viewers")}><ArrowDownUp size={15}/>{sort==="viewers"?"Most viewers":"Fastest growth"}</button></div></div>
+    <div className="results-line"><span><b>{streams.length}</b> streams found</span><span>Sorted by {sort==="viewers"?"current audience":"audience growth"}</span></div>
+    {streams.length?<div className="stream-grid">{streams.map(s=><article className="stream-card" key={s.id}><div className={"stream-cover "+s.platform.toLowerCase()}><div className="cover-top"><span className="live-pill">● LIVE</span><span>{s.started}</span></div><div className="cover-center"><span>{s.avatar}</span></div><div className="cover-bottom"><span>{s.category}</span><span>DEMO PREVIEW</span></div></div><div className="stream-info"><div className="creator-row"><div className={"creator-avatar "+s.platform.toLowerCase()}>{s.avatar}</div><div><b>{s.creator}</b><small>{s.handle}</small></div><button className={saved.includes(s.id)?"save-button saved":"save-button"} aria-label="Save stream" onClick={()=>setSaved(old=>old.includes(s.id)?old.filter(id=>id!==s.id):[...old,s.id])}>{saved.includes(s.id)?"★":"☆"}</button></div><h3>{s.title}</h3><div className="stream-meta"><span className={"platform-chip "+s.platform.toLowerCase()}>{s.platform}</span><span>English</span></div><div className="stream-stats"><div><b>{fmt(s.viewers)}</b><small>viewers</small></div><div><b className="growth">↗ {s.growth}%</b><small>sample growth</small></div><span className="stream-tag">Rising</span></div></div></article>)}</div>:<div className="empty-state"><Search size={24}/><b>No matching streams</b><span>Try a different search or loosen your filters.</span><button onClick={()=>{setSearch("");setPlatform("All");setCategory("All categories")}}>Reset filters</button></div>}
+    <footer className="app-footer"><span>STREAM INTELLIGENCE · DISCOVERY PREVIEW</span><span>Illustrative data until platform integrations are connected.</span></footer>
+   </div>
+  </section>
+ </main>;
 }
