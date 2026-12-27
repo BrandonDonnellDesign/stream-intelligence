@@ -1,12 +1,12 @@
 # Stream Intelligence
 
-A cross-platform live-stream discovery and analytics platform for YouTube, Twitch, and Kick.
+A standalone cross-platform live-stream discovery and analytics platform for YouTube, Twitch, and Kick.
 
-## Product decisions
-- Global discovery across all supported platforms, not only followed creators.
-- Built-in AI analyst, with AI features isolated behind provider interfaces.
+## Product direction
+- Global discovery across public live streams, not only followed creators.
+- Built-in AI analyst, grounded in collected evidence and source snapshots.
 - Cloud SaaS and self-hosted deployment targets.
-- Independent ingestion workers; the dashboard is not responsible for keeping collection alive.
+- Independent ingestion workers; the dashboard must not be responsible for keeping collection alive.
 
 ## Monorepo
 - `apps/web`: Next.js 16 App Router dashboard and server API.
@@ -29,10 +29,18 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-The starter UI runs without platform credentials. Integrations remain disabled until credentials and OAuth flows are configured.
+The dashboard currently uses clearly labeled illustrative records to develop and test the discovery experience. No platform credentials are required for the preview.
 
-## Important platform-data rule
-Each metric must carry its platform, source, timestamp, and availability status. Never imply that a metric is available on all platforms when the underlying API does not expose it. Respect platform API terms, quotas, OAuth scopes, rate limits, and retention requirements.
+## Data integrity rules
+Every metric must carry its platform, source, observation timestamp, and availability status. Never imply that a metric is available on every platform when the underlying API does not expose it. Distinguish a true zero from an unavailable metric. Respect provider API terms, quotas, OAuth scopes, rate limits, and retention requirements. AI analysis must cite the collected evidence it relies on and disclose uncertainty.
 
-## Current status
-Foundation scaffold only. No live platform API calls, OAuth credentials, production database, billing, or AI provider key are configured yet.
+## Current implementation status
+- [x] Monorepo foundation and platform-neutral stream contracts.
+- [x] Responsive discovery dashboard preview.
+- [x] Search, platform/category filters, audience/growth sorting, and saved-stream UI state.
+- [ ] Supabase schema, authentication, and workspace RLS.
+- [ ] Live platform adapters and credential/OAuth flows.
+- [ ] Durable snapshots, scheduled ingestion, and historical analytics.
+- [ ] Creator profiles, alerts, and evidence-grounded AI analyst.
+
+**Important:** The discovery cards and metrics are sample data, not live platform results. No live API ingestion, production database, OAuth credentials, billing, or AI provider is configured yet. Kick API access and available public discovery fields must be validated before promising feature parity.
