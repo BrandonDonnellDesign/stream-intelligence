@@ -1,0 +1,10 @@
+{
+  "name": "@stream-intelligence/platform-adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@stream-intelligence/shared": "workspace:*"
+  },
+  "exports": "./src/index.ts"
+}
